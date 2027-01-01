@@ -110,12 +110,12 @@ run = "python scripts/freshness.py"
 
 [tasks."pilot:check"]
 description = "Optional check-only hk pilot; never installs Git hooks"
-tools = { hk = "2.5.0", "github:jdx/jactionlint" = "2.0.2" }
+tools = { hk = "2.5.0", "github:jdx/arbitre" = "3.0.0" }
 run = "hk check --all --check --no-stage --stash none --safe"
 
 [tasks."pilot:workflows"]
 description = "Optional offline jactionlint correctness pilot, only with active workflows"
-tools = { "github:jdx/jactionlint" = "2.0.2" }
+tools = { "github:jdx/arbitre" = "3.0.0" }
 run = "python scripts/workflow_pilot.py"
 
 [tasks."project:adapt"]
