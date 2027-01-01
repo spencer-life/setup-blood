@@ -125,3 +125,15 @@ run = "python scripts/project_adapt.py"
 [tasks."deps:bootstrap"]
 description = "Inspect bootstrap release lines and pinned inputs; completion needs manual review"
 run = "python scripts/freshness.py --bootstrap"
+
+[tasks."blood:setup"]
+description = "Install and check the user-local Blood suite"
+run = "python -I scripts/setup_blood.py setup"
+
+[tasks."blood:doctor"]
+description = "Verify Blood installation integrity and the active PATH"
+run = "python -I scripts/setup_blood.py doctor"
+
+[tasks."blood:verify"]
+description = "Smoke-test installed Blood tools and fallback routes"
+run = "python -I scripts/setup_blood.py verify"

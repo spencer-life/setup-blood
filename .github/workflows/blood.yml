@@ -1,0 +1,42 @@
+name: Blood smoke test
+on:
+  pull_request:
+    paths:
+      - 'action.yml'
+      - 'scripts/setup_blood.py'
+      - 'scripts/build-suite.sh'
+      - 'scripts/compat.sh'
+      - 'scripts/blood-lock.json'
+      - '.github/workflows/blood.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  install:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Prepare the Linux runner
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang-19 lld-19 build-essential python3 curl unzip \
+            libwayland-dev libxcb1-dev libxcb-randr0-dev libxkbcommon-dev libfreetype-dev \
+            libharfbuzz-dev libfontconfig-dev mesa-vulkan-drivers fonts-dejavu-core \
+            ripgrep fd-find jq gawk bat fzf hyperfine sd
+          mkdir -p "$RUNNER_TEMP/originals"
+          ln -s "$(command -v fdfind)" "$RUNNER_TEMP/originals/fd"
+          ln -s "$(command -v batcat)" "$RUNNER_TEMP/originals/bat"
+          echo /usr/lib/llvm-19/bin >> "$GITHUB_PATH"
+          echo "$RUNNER_TEMP/originals" >> "$GITHUB_PATH"
+      - name: Install the current revision for subsequent steps
+        run: python3 -I scripts/setup_blood.py setup --profile agent --github
+      - name: Verify tooling and repeat installation
+        run: |
+          python3 -I scripts/setup_blood.py doctor
+          python3 -I scripts/setup_blood.py verify
+          python3 -I scripts/setup_blood.py setup
+          sh -c 'test "$(command -v rg)" = "$BLOOD_SHIM_DIR/rg"'
+          BLOOD_SHIM_OFF=1 rg --version | grep -q '^ripgrep'

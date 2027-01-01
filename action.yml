@@ -1,0 +1,22 @@
+name: Setup Blood CLI
+description: Build and verify the Blood suite for Linux x86-64 jobs
+inputs:
+  profile:
+    description: 'tools for native names, ready for rg/fd, agent for compatible shims'
+    required: false
+    default: tools
+runs:
+  using: composite
+  steps:
+    - name: Build and stage verified Blood apps
+      shell: bash
+      env:
+        PROFILE: ${{ inputs.profile }}
+      run: |
+        python3 -I "$GITHUB_ACTION_PATH/scripts/setup_blood.py" setup --profile "$PROFILE" --github
+    - name: Check the next step's effective PATH
+      shell: bash
+      env:
+        PROFILE: ${{ inputs.profile }}
+      run: |
+        python3 -I "$GITHUB_ACTION_PATH/scripts/setup_blood.py" doctor --profile "$PROFILE"
