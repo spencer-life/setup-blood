@@ -1,0 +1,53 @@
+amends "package://github.com/jdx/hk/releases/download/v2.5.0/hk@2.5.0#/Config.pkl"
+
+min_hk_version = "2.5.0"
+fail_fast = false
+
+// Optional manual checks only. No implicit pre-commit/fix hooks or installation.
+hooks {
+  ["check"] {
+    fix = false
+    stage = false
+    stash = "none"
+    steps {
+      ["python-lint"] {
+        glob = List("*.py", "**/*.py")
+        check = new CommandSpec {
+          effect = "read"
+          command = new Command { argv = List("ruff", "check", "{{files}}") }
+        }
+      }
+      ["python-format"] {
+        glob = List("*.py", "**/*.py")
+        check = new CommandSpec {
+          effect = "read"
+          command = new Command { argv = List("ruff", "format", "--check", "{{files}}") }
+        }
+      }
+      ["toml-format"] {
+        glob = List("*.toml", "**/*.toml")
+        check = new CommandSpec {
+          effect = "read"
+          command = new Command { argv = List("taplo", "fmt", "--check", "{{files}}") }
+        }
+      }
+      ["markdown"] {
+        glob = List("*.md", "**/*.md")
+        check = new CommandSpec {
+          effect = "read"
+          command = new Command { argv = List("rumdl", "check", "{{files}}") }
+        }
+      }
+      // The published hk 2.5.0 package has no jactionlint builtin.
+      ["workflow-correctness"] {
+        glob = List(".github/workflows/*.yml", ".github/workflows/*.yaml")
+        check = new CommandSpec {
+          effect = "read"
+          command = new Command {
+            argv = List("python", "scripts/workflow_pilot.py", "{{files}}")
+          }
+        }
+      }
+    }
+  }
+}

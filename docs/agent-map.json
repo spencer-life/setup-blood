@@ -1,0 +1,364 @@
+{
+  "version": 1,
+  "routes": [
+    {
+      "id": "setup",
+      "trigger": "Set up or adapt this project",
+      "scope": "project",
+      "reads": [
+        {
+          "doc": "docs/project-adaptation.md"
+        },
+        {
+          "doc": "docs/context.md#maintain-durable-project-facts",
+          "when": "Writing or adapting project instructions, architecture, or decision records"
+        },
+        {
+          "route": "dependencies",
+          "when": "Selecting or changing an application stack during setup"
+        },
+        {
+          "route": "environments"
+        },
+        {
+          "doc": "docs/repository-setup.md",
+          "when": "Hosted repository settings or CI access need setup"
+        },
+        {
+          "doc": "docs/dependency-freshness.md#required-new-project-freshness-gate",
+          "when": "Bootstrapping a new project: review newest supported stable inputs and newer release lines, or record justified holds"
+        },
+        {
+          "doc": "docs/dependency-freshness-check.md#execute-the-full-bootstrap-review",
+          "when": "Bootstrapping a new project or resolving unsupported freshness coverage"
+        }
+      ],
+      "tasks": [
+        "setup",
+        "project:init",
+        "project:adapt",
+        "deps:bootstrap"
+      ]
+    },
+    {
+      "id": "create",
+      "trigger": "Create a repository from this template",
+      "scope": "template",
+      "reads": [
+        {
+          "doc": "docs/new-project.md"
+        },
+        {
+          "doc": "docs/local-projects.md",
+          "when": "Creating a local-only repository"
+        },
+        {
+          "route": "setup"
+        }
+      ],
+      "tasks": []
+    },
+    {
+      "id": "environments",
+      "trigger": "Choose tools, execution environment, or resolve missing access",
+      "scope": "project",
+      "reads": [
+        {
+          "doc": "docs/environments.md#start-here-in-every-environment"
+        },
+        {
+          "doc": "docs/environments.md#choose-tools-by-capability"
+        },
+        {
+          "doc": "docs/environments.md#portable-skill-guidance",
+          "when": "Setting up portable skills"
+        },
+        {
+          "doc": "docs/environments.md#local-codex",
+          "when": "Preparing a local checkout"
+        },
+        {
+          "doc": "docs/environments.md#codex-cloud",
+          "when": "Using Codex Cloud"
+        },
+        {
+          "doc": "docs/environments.md#executor-owned-validation",
+          "when": "Running or assessing checks"
+        },
+        {
+          "doc": "docs/environments.md#publish-verified-local-checks",
+          "when": "Publishing local check results to GitHub"
+        },
+        {
+          "doc": "docs/environments.md#recommended-muse-fallback-handoff",
+          "when": "Handing off missing execution or coverage to Muse"
+        },
+        {
+          "doc": "docs/environments.md#locked-repository-tools",
+          "when": "Setting up or maintaining locked toolchains"
+        },
+        {
+          "doc": "docs/environments.md#execute-and-interpret-the-repository-checks",
+          "when": "Preparing a clean executor or troubleshooting repository checks"
+        },
+        {
+          "doc": "docs/secrets.md",
+          "when": "Commands require credentials or secrets"
+        }
+      ],
+      "tasks": []
+    },
+    {
+      "id": "work",
+      "trigger": "Track repository work or update issue status",
+      "scope": "project",
+      "reads": [
+        {
+          "doc": "docs/issues.md#choose-a-tracker"
+        },
+        {
+          "doc": "docs/issues.md#hosted-projects",
+          "when": "Tracking a hosted change with an issue"
+        },
+        {
+          "doc": "docs/issues.md#optional-issue-mirror",
+          "when": "Using gh-issue-sync"
+        },
+        {
+          "doc": "docs/issues.md#local-only-projects-and-unavailable-github-access",
+          "when": "GitHub is unavailable or project is local-only"
+        },
+        {
+          "doc": "docs/work/README.md",
+          "when": "GitHub is unavailable or project is local-only"
+        },
+        {
+          "doc": "docs/issues.md#direct-cli-operations",
+          "when": "Managing issues through gh"
+        }
+      ],
+      "tasks": [
+        "issues:init",
+        "issues:pull",
+        "issues:status",
+        "issues:new",
+        "issues:plan"
+      ]
+    },
+    {
+      "id": "context",
+      "trigger": "Orient in an unfamiliar project, resume earlier work, or prepare a cross-thread handoff",
+      "scope": "project",
+      "reads": [
+        {
+          "doc": "docs/context.md#start-small"
+        },
+        {
+          "doc": "docs/context.md#resume-existing-work",
+          "when": "Continuing an existing task or reconciling a supplied checkpoint"
+        },
+        {
+          "doc": "docs/context.md#record-a-handoff",
+          "when": "Pausing unfinished work or handing it to another thread or environment"
+        }
+      ],
+      "tasks": []
+    },
+    {
+      "id": "ui",
+      "trigger": "Design, implement, review, or repair UI, components, accessibility, or visual polish",
+      "scope": "design",
+      "reads": [
+        {
+          "doc": "docs/design.md"
+        },
+        {
+          "doc": "docs/design/workflow.md"
+        },
+        {
+          "doc": "docs/design/verification.md",
+          "when": "Implementing UI, reviewing existing or changed UI appearance/behavior on any platform, or evaluating web host integrations"
+        },
+        {
+          "doc": "docs/design/setup.md",
+          "when": "Setting up a new UI project or missing design tools"
+        }
+      ],
+      "tasks": []
+    },
+    {
+      "id": "browser",
+      "trigger": "Inspect websites, capture screenshots, iterate visually, or verify Annotations Extensibility/WebMCP host integrations",
+      "scope": "design",
+      "reads": [
+        {
+          "doc": "docs/design/verification.md"
+        },
+        {
+          "doc": "docs/skills.md"
+        }
+      ],
+      "tasks": []
+    },
+    {
+      "id": "motion",
+      "trigger": "Any motion task: plan, implement, refine, debug, or review animation",
+      "scope": "design",
+      "reads": [
+        {
+          "doc": "docs/design/emil-skills.md"
+        },
+        {
+          "route": "ui"
+        }
+      ],
+      "tasks": []
+    },
+    {
+      "id": "dependencies",
+      "trigger": "Select stack, review dependencies, or implement JS/TS",
+      "scope": "project",
+      "reads": [
+        {
+          "doc": "docs/dependency-freshness.md"
+        },
+        {
+          "doc": "docs/stacks.md",
+          "when": "Selecting application stack or working on JS/TS dependencies"
+        },
+        {
+          "doc": "docs/tanstack.md",
+          "when": "Evaluating TanStack or choosing how a JS/TS app handles shared server data, routes, complex forms, grids or long lists"
+        },
+        {
+          "doc": "docs/effect.md",
+          "when": "Project uses or is evaluating Effect"
+        },
+        {
+          "doc": "docs/dependency-freshness-check.md",
+          "when": "Running the automated freshness report or assessing its coverage and limitations"
+        }
+      ],
+      "tasks": [
+        "deps:freshness",
+        "deps:bootstrap"
+      ]
+    },
+    {
+      "id": "ci-security",
+      "trigger": "Change checks, workflows, credentials, or investigate security",
+      "scope": "project",
+      "reads": [
+        {
+          "doc": "docs/environments.md#executor-owned-validation"
+        },
+        {
+          "doc": "SECURITY.md",
+          "when": "Reporting a sensitive vulnerability"
+        },
+        {
+          "doc": "docs/repository-setup.md",
+          "when": "Changing GitHub settings or CI access"
+        }
+      ],
+      "tasks": [
+        "ci",
+        "security",
+        "security:workflows",
+        "security:secrets",
+        "security:pr"
+      ]
+    },
+    {
+      "id": "delivery",
+      "trigger": "Branch, commit, prepare or review a PR, deliver or clean up",
+      "scope": "project",
+      "reads": [
+        {
+          "doc": "docs/git-workflow.md#standing-delivery-policy"
+        },
+        {
+          "doc": "docs/git-workflow.md#branches-and-stacked-prs",
+          "when": "Choosing or resuming a branch or worktree, committing or coordinating writers"
+        },
+        {
+          "doc": "docs/git-workflow.md#verified-recovery-checkpoints",
+          "when": "Saving or recovering work, pushing commits, or starting cloud or extended work"
+        },
+        {
+          "doc": "docs/git-workflow.md#native-stacks",
+          "when": "Using a native stack"
+        },
+        {
+          "doc": "CONTRIBUTING.md",
+          "when": "Preparing a PR"
+        },
+        {
+          "doc": "docs/git-workflow.md#ordinary-pr-commands-and-current-head-evidence",
+          "when": "Preparing or verifying an ordinary PR"
+        },
+        {
+          "doc": "docs/git-workflow.md#risk-based-merge-policy",
+          "when": "Assessing risk, reviewing or merging a PR"
+        },
+        {
+          "doc": "docs/pr-disposition.md",
+          "when": "Reviewing a PR next action"
+        },
+        {
+          "doc": "docs/git-workflow.md#delivery-and-cleanup",
+          "when": "Delivering work or cleaning up"
+        }
+      ],
+      "tasks": [
+        "checkpoint"
+      ]
+    },
+    {
+      "id": "skills",
+      "trigger": "Select or use a bundled skill, or maintain skill packages",
+      "scope": "project",
+      "reads": [
+        {
+          "doc": "docs/skills.md"
+        },
+        {
+          "doc": "docs/skills-maintenance.md",
+          "when": "Adding, updating, or deliberately pruning complete upstream skill packages"
+        }
+      ],
+      "tasks": []
+    },
+    {
+      "id": "pilots",
+      "trigger": "Evaluate optional hk, jactionlint, hooks or Rust cache",
+      "scope": "project",
+      "reads": [
+        {
+          "doc": "docs/tooling-pilot.md"
+        }
+      ],
+      "tasks": [
+        "pilot:check",
+        "pilot:workflows"
+      ]
+    },
+    {
+      "id": "maintenance",
+      "trigger": "Update this reusable template",
+      "scope": "template",
+      "reads": [
+        {
+          "doc": "docs/template-maintenance.md"
+        },
+        {
+          "route": "ci-security"
+        }
+      ],
+      "tasks": [
+        "ci",
+        "security"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,327 @@
+{
+  "version": 1,
+  "reviewed_on": "2026-12-28",
+  "sources": {
+    "vercel-labs--agent-browser": {
+      "repository": "vercel-labs/agent-browser",
+      "revision": "021d9255e543d2f1ab66b87f338d85c3d7a910be",
+      "notices": {
+        "LICENSE": {
+          "upstream_path": "LICENSE",
+          "blob": "8226d363f88a734e52cc79ead7a5588cc55e76f7"
+        }
+      }
+    },
+    "emilkowalski--skills": {
+      "repository": "emilkowalski/skills",
+      "revision": "3ee2f065beba5b627beba0217d79d17b9c2a8423",
+      "notices": {
+        "LICENSE": {
+          "upstream_path": "LICENSE",
+          "blob": "57b46f1fd11dc62351ea548104a88aa3f659c11b"
+        }
+      }
+    },
+    "mickadesign--fluid-functionalism": {
+      "repository": "mickadesign/fluid-functionalism",
+      "revision": "d5c36065b8a351a3f248b496b03b2bdcef58d682",
+      "notices": {
+        "LICENSE": {
+          "upstream_path": "LICENSE",
+          "blob": "399b2fbbe6b1094ed721f41a59b95ada49a19366"
+        }
+      }
+    },
+    "GoogleChrome--modern-web-guidance": {
+      "repository": "GoogleChrome/modern-web-guidance",
+      "revision": "65e7edd67e77420eaf02c5df00fdc0521417d809",
+      "notices": {
+        "LICENSE": {
+          "upstream_path": "LICENSE",
+          "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7"
+        }
+      }
+    },
+    "bergside--typeui": {
+      "repository": "bergside/typeui",
+      "revision": "2a977f1f6616ae8a5ea84a478ca35601c67f4322",
+      "notices": {
+        "LICENSE.md": {
+          "upstream_path": "LICENSE.md",
+          "blob": "dd4f9d7daaf1a31a3793741931b6b4a80fca0c23"
+        }
+      }
+    },
+    "vercel-labs--agent-skills": {
+      "repository": "vercel-labs/agent-skills",
+      "revision": "063bee94c3f4df8453406c830b0a7df0f2860278",
+      "notices": {},
+      "license_declaration": "skills/react-best-practices/SKILL.md: license MIT; author vercel; no standalone upstream LICENSE"
+    },
+    "shadcn-ui--ui": {
+      "repository": "shadcn-ui/ui",
+      "revision": "96da9cc7f1aa10580a3741664e2a77c721206c00",
+      "notices": {
+        "LICENSE.md": {
+          "upstream_path": "LICENSE.md",
+          "blob": "fad4d887a681dd49233e5ed01ee2c7a1513089a0"
+        }
+      }
+    },
+    "greensock--gsap-skills": {
+      "repository": "greensock/gsap-skills",
+      "revision": "aed9cfd3277740755f6bfc1155c7aa645403b760",
+      "notices": {
+        "LICENSE": {
+          "upstream_path": "LICENSE",
+          "blob": "fa2fe218371ee47b741db9d0fa7cf17cddc03eb8"
+        }
+      }
+    },
+    "Railly--tinte": {
+      "repository": "Railly/tinte",
+      "revision": "7905be3e62819faa4db312d2cbcd0e2991326d0a",
+      "notices": {
+        "LICENSE": {
+          "upstream_path": "LICENSE",
+          "blob": "5b038240ff7576a21306ef83dea3d3b052400ae7"
+        }
+      }
+    },
+    "vercel--components.build": {
+      "repository": "vercel/components.build",
+      "revision": "ba727450437385af662810329fa19896215f76d5",
+      "notices": {
+        "LICENSE": {
+          "upstream_path": "LICENSE",
+          "blob": "6c16c29f41168411dbf6e3ba3a063ce789c27334"
+        }
+      }
+    },
+    "uizze--uizze": {
+      "repository": "uizze/uizze",
+      "revision": "40b0ee439ba88aecb65d68bcb379da0e716b899e",
+      "notices": {
+        "LICENSE": {
+          "upstream_path": "LICENSE",
+          "blob": "ac602842d08afe0af4da9d926ce6994fb668526e"
+        }
+      }
+    }
+  },
+  "project_owned": [
+    "animation-playground"
+  ],
+  "packages": {
+    "agent-browser": {
+      "source": "vercel-labs--agent-browser",
+      "path": "skills/agent-browser",
+      "tree": "82def67855a0d2aad7794207951820fa5422fdb0",
+      "files": 1
+    },
+    "apple-design": {
+      "source": "emilkowalski--skills",
+      "path": "skills/apple-design",
+      "tree": "1827ebcbc388c42c40c532af39907bf4cfa70b34",
+      "files": 1
+    },
+    "break-ui": {
+      "source": "emilkowalski--skills",
+      "path": "skills/break-ui",
+      "tree": "cffe8c4e08e602c2dc428b681c2c132db8972a8d",
+      "files": 2
+    },
+    "emil-design-eng": {
+      "source": "emilkowalski--skills",
+      "path": "skills/emil-design-eng",
+      "tree": "47682fd05b9e27c56b19a6093bb25cefcb01b4b6",
+      "files": 3
+    },
+    "fluid-functionalism": {
+      "source": "mickadesign--fluid-functionalism",
+      "path": "skills/fluid-functionalism",
+      "tree": "155bf6e12263603fa73f8d0c001378a9d4c0efe5",
+      "files": 9
+    },
+    "mobile-native": {
+      "source": "emilkowalski--skills",
+      "path": "skills/mobile-native",
+      "tree": "33c100044f1d8e06012516af3261117cbe87d9d4",
+      "files": 1
+    },
+    "modern-web-guidance": {
+      "source": "GoogleChrome--modern-web-guidance",
+      "path": "skills/modern-web-guidance",
+      "tree": "5f268ec207be7d074dd7fca0fe8be084fe76733a",
+      "files": 193
+    },
+    "prototype": {
+      "source": "emilkowalski--skills",
+      "path": "skills/prototype",
+      "tree": "b166e3123cbd84fcb8a4efe170cce5c19f7d7a1a",
+      "files": 2
+    },
+    "typeui-fundamentals": {
+      "source": "bergside--typeui",
+      "path": "skills/fundamentals",
+      "tree": "0f3279204a9eb8a48d56d94fd52ffee2dcf485d0",
+      "files": 6
+    },
+    "vercel-react-best-practices": {
+      "source": "vercel-labs--agent-skills",
+      "path": "skills/react-best-practices",
+      "tree": "343db72180d05814949fef7d46be96b5c6ee86b3",
+      "files": 76
+    },
+    "shadcn": {
+      "source": "shadcn-ui--ui",
+      "path": "skills/shadcn",
+      "tree": "900e3dff4bc1b341db90a147bee6dbed4c2add3c",
+      "files": 21
+    },
+    "pick-ui-library": {
+      "source": "emilkowalski--skills",
+      "path": "skills/pick-ui-library",
+      "tree": "0d16f63c415b2be420a2b28816be99e7ed2ec04a",
+      "files": 1
+    },
+    "improve-animations": {
+      "source": "emilkowalski--skills",
+      "path": "skills/improve-animations",
+      "tree": "7194fb9f4b180ea4231a28cceb0c3fc1cad0c786",
+      "files": 9
+    },
+    "animation-vocabulary": {
+      "source": "emilkowalski--skills",
+      "path": "skills/animation-vocabulary",
+      "tree": "1b823c74ed5948137caa1c0677be40788fbb3de8",
+      "files": 1
+    },
+    "ask-sonner": {
+      "source": "emilkowalski--skills",
+      "path": "skills/ask-sonner",
+      "tree": "5a235a043b374bb454584ad1f54847158cd1259d",
+      "files": 2
+    },
+    "animate-expo": {
+      "source": "emilkowalski--skills",
+      "path": "skills/animate-expo",
+      "tree": "eba47b961c4209b1931ae71fd0f3736ffb8047d9",
+      "files": 2
+    },
+    "write-swift": {
+      "source": "emilkowalski--skills",
+      "path": "skills/write-swift",
+      "tree": "b982960b85a97e324ad4ed905c687f4d21a933a8",
+      "files": 1
+    },
+    "gsap-core": {
+      "source": "greensock--gsap-skills",
+      "path": "skills/gsap-core",
+      "tree": "135754edd728103e329a8df8b471b197375b370e",
+      "files": 1
+    },
+    "gsap-frameworks": {
+      "source": "greensock--gsap-skills",
+      "path": "skills/gsap-frameworks",
+      "tree": "5b086fa623be801882128fa16b2a9b446d193029",
+      "files": 1
+    },
+    "gsap-performance": {
+      "source": "greensock--gsap-skills",
+      "path": "skills/gsap-performance",
+      "tree": "34dec2f051872f8d02df06de97450e448bac9c5e",
+      "files": 1
+    },
+    "gsap-plugins": {
+      "source": "greensock--gsap-skills",
+      "path": "skills/gsap-plugins",
+      "tree": "e31ccbdb75cf41f0e7df0fec567f6e07956eaca9",
+      "files": 1
+    },
+    "gsap-react": {
+      "source": "greensock--gsap-skills",
+      "path": "skills/gsap-react",
+      "tree": "ac01a338b96fddbc6cf65a89858d2e6068887b39",
+      "files": 1
+    },
+    "gsap-scrolltrigger": {
+      "source": "greensock--gsap-skills",
+      "path": "skills/gsap-scrolltrigger",
+      "tree": "7838f515e05bfab0a79dd63368a409ddc7d76ee6",
+      "files": 1
+    },
+    "gsap-timeline": {
+      "source": "greensock--gsap-skills",
+      "path": "skills/gsap-timeline",
+      "tree": "37eb5d623c3e14367864d57160acb64f13950994",
+      "files": 1
+    },
+    "gsap-utils": {
+      "source": "greensock--gsap-skills",
+      "path": "skills/gsap-utils",
+      "tree": "3f7aa617dd2dc7ebf21f30349b9c7b6d8640d789",
+      "files": 1
+    },
+    "vercel-composition-patterns": {
+      "source": "vercel-labs--agent-skills",
+      "path": "skills/composition-patterns",
+      "tree": "bf90d0a4b83ea054653350f9c67f6de235d3a368",
+      "files": 14
+    },
+    "tinte": {
+      "source": "Railly--tinte",
+      "path": "skills/tinte",
+      "tree": "cc8be50c9ee6f4c12c1e4793e8f6c0a2ef1f2c88",
+      "files": 1
+    },
+    "building-components": {
+      "source": "vercel--components.build",
+      "path": "skills/building-components",
+      "tree": "b7f8c5d9010b2f8cd1b4c9f250886264d5ce6d15",
+      "files": 16
+    },
+    "anti-ui-slop": {
+      "source": "uizze--uizze",
+      "path": "skills/anti-ui-slop",
+      "tree": "4f543aa6156ab998d1def4ec9aa227a486ed7d93",
+      "files": 16
+    },
+    "ask-emil": {
+      "source": "emilkowalski--skills",
+      "path": "skills/ask-emil",
+      "tree": "1603733c55d403fd22e7a4b59100da6ed85ce182",
+      "files": 1
+    },
+    "choreograph": {
+      "source": "emilkowalski--skills",
+      "path": "skills/choreograph",
+      "tree": "dcc35873eb678b22acd6406ee64f7571683ffd9f",
+      "files": 2
+    },
+    "fix-layout-shift": {
+      "source": "emilkowalski--skills",
+      "path": "skills/fix-layout-shift",
+      "tree": "3f8f0b360a4050f52d6c51c079eb919ded95552c",
+      "files": 2
+    },
+    "gestures": {
+      "source": "emilkowalski--skills",
+      "path": "skills/gestures",
+      "tree": "e50d119fd38fa36c3e403450fc2b5a21046da97d",
+      "files": 1
+    },
+    "learn-taste": {
+      "source": "emilkowalski--skills",
+      "path": "skills/learn-taste",
+      "tree": "d8a3daaad3f0b2db4bf42efb56c193875acb37aa",
+      "files": 1
+    },
+    "ui-research": {
+      "source": "emilkowalski--skills",
+      "path": "skills/ui-research",
+      "tree": "5075f4e42a3326773d7c147ac0fb5092351c7f80",
+      "files": 1
+    }
+  }
+}

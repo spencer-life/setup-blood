@@ -1,0 +1,24 @@
+# Local state and credentials
+.issues/
+.repo-state/
+.env
+.env.*
+!.env.example
+mise.local.toml
+.mise.local.toml
+*.pem
+*.key
+
+# Tool caches and generated output
+__pycache__/
+*.py[cod]
+.venv/
+.ruff_cache/
+node_modules/
+dist/
+build/
+coverage/
+.DS_Store
+
+# Optional local design tools
+.impeccable/

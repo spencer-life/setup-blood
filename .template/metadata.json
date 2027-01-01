@@ -1,0 +1,12 @@
+{
+  "initialized": false,
+  "managed_files": {
+    ".github/workflows/ci.yml": "c7348be3c1ea7660ebdc5d249199c6afdc728bade946a6d9e0ef751961337f53",
+    "README.md": "d26f2ef7ace18b91653c99b1a4e21e0ca4da2f5081bc8c30e9402e496e582271",
+    "renovate.json": "327fba06da6e0ebdb776be6f6faeb98bcba63a80c1f14b108deebf8ead31177e"
+  },
+  "project": null,
+  "template": "spencer-life/project-template",
+  "version": 1,
+  "visibility": null
+}

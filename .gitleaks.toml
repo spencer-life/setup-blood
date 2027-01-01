@@ -1,0 +1,16 @@
+# Schema verified against Gitleaks v8.30.1; retain every default detector.
+[extend]
+useDefault = true
+
+# Public algorithm identifier in GoogleChrome/modern-web-guidance at
+# 65e7edd67e77420eaf02c5df00fdc0521417d809, blob
+# 3d359ae33fc1ff22fec9faf7156f1f882eab7721. Both path and extracted value must match.
+[[allowlists]]
+description = "Public WebCrypto algorithm identifier in the pinned upstream guide"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "secret"
+paths = [
+  '''^\.agents/(skills|skill-catalog)/modern-web-guidance/guides/security/client-side-encryption\.md$''',
+]
+regexes = ['''^MLKEM768-X25519$''']

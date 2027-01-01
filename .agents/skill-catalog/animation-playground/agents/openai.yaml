@@ -1,0 +1,4 @@
+interface:
+  display_name: "Animation Playground"
+  short_description: "Find and verify reusable web animation source"
+  default_prompt: "Use $animation-playground to find and adapt a keyboard-friendly transition for this page."

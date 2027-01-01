@@ -1,0 +1,127 @@
+min_version = "2026.9.17"
+
+[tool_config]
+locked = true
+
+[tools]
+python = "3.12.15"
+uv = "0.12.23"
+"pipx:pyflakes" = "4.0.3"
+"aqua:astral-sh/ruff" = "0.16.10"
+"aqua:tamasfe/taplo" = "0.10.0"
+"aqua:rvben/rumdl" = "0.2.78"
+
+[tasks.setup]
+description = "Install repository tools and validate task configuration"
+run = [
+  "mise install --locked",
+  "mise tasks validate",
+  "python scripts/check.py",
+]
+
+[tasks."project:init"]
+description = "Preview local project initialization; pass --apply to write files"
+run = "python scripts/project_init.py"
+
+[tasks.format]
+description = "Format Python and TOML"
+run = ["ruff format scripts tests", "taplo fmt mise.toml ruff.toml .rumdl.toml"]
+
+[tasks."format:check"]
+description = "Check Python and TOML formatting"
+run = [
+  "ruff format --check scripts tests",
+  "taplo fmt --check mise.toml ruff.toml .rumdl.toml",
+]
+
+[tasks.lint]
+description = "Lint Python, Markdown, and repository configuration"
+run = [
+  "ruff check scripts tests",
+  "rumdl check .",
+  "python scripts/check.py",
+  "mise tasks validate",
+]
+
+[tasks.test]
+description = "Test initialization behavior without network or credentials"
+run = "python -m unittest discover -s tests -v"
+
+[tasks.ci]
+description = "Run meaningful checks for repository infrastructure"
+depends = ["format:check", "lint", "test"]
+
+[tasks.checkpoint]
+description = "Scan and push reviewed commits to the current private task branch"
+tools = { "aqua:gitleaks/gitleaks" = "8.30.1" }
+run = "python scripts/checkpoint.py"
+
+[tasks.security]
+description = "Audit workflow definitions and scan Git history for secrets"
+tools = { "aqua:rhysd/actionlint" = "1.7.12", "aqua:zizmorcore/zizmor" = "1.30.1", "aqua:gitleaks/gitleaks" = "8.30.1" }
+run = "python scripts/security.py"
+
+[tasks."security:workflows"]
+description = "Audit workflow definitions; CI core already scans committed secrets"
+tools = { "aqua:rhysd/actionlint" = "1.7.12", "aqua:zizmorcore/zizmor" = "1.30.1" }
+run = "python scripts/security.py --workflows-only"
+
+[tasks."security:secrets"]
+description = "Explicit full-history secret scan across all Git refs"
+tools = { "aqua:gitleaks/gitleaks" = "8.30.1" }
+run = "python scripts/security.py --secrets-only"
+
+[tasks."security:pr"]
+description = "Scan verified PR commits and integration; requires a GitHub PR checkout"
+tools = { "aqua:gitleaks/gitleaks" = "8.30.1" }
+run = "python scripts/security.py --secrets-only --pull-request"
+
+[task_templates.issues]
+tools = { "github:mitsuhiko/gh-issue-sync" = "0.3.0" }
+
+[tasks."issues:init"]
+description = "Initialize ignored issue workspace from this repository's remote"
+extends = "issues"
+run = "gh-issue-sync init"
+
+[tasks."issues:pull"]
+description = "Fetch issues from GitHub (requires network and gh authentication)"
+extends = "issues"
+run = "gh-issue-sync pull"
+
+[tasks."issues:new"]
+description = "Draft an issue locally; pass its title as an argument"
+extends = "issues"
+run = "gh-issue-sync new"
+
+[tasks."issues:status"]
+description = "Inspect local issue changes"
+extends = "issues"
+run = "gh-issue-sync status"
+
+[tasks."issues:plan"]
+description = "Preview pending issue publication without publishing"
+extends = "issues"
+run = "gh-issue-sync push --dry-run"
+
+[tasks."deps:freshness"]
+description = "Query live upstream versions and application lockfile security; never upgrade"
+run = "python scripts/freshness.py"
+
+[tasks."pilot:check"]
+description = "Optional check-only hk pilot; never installs Git hooks"
+tools = { hk = "2.5.0", "github:jdx/jactionlint" = "2.0.2" }
+run = "hk check --all --check --no-stage --stash none --safe"
+
+[tasks."pilot:workflows"]
+description = "Optional offline jactionlint correctness pilot, only with active workflows"
+tools = { "github:jdx/jactionlint" = "2.0.2" }
+run = "python scripts/workflow_pilot.py"
+
+[tasks."project:adapt"]
+description = "Preview navigation and project skills after initialization"
+run = "python scripts/project_adapt.py"
+
+[tasks."deps:bootstrap"]
+description = "Inspect bootstrap release lines and pinned inputs; completion needs manual review"
+run = "python scripts/freshness.py --bootstrap"
