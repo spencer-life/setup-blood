@@ -60,50 +60,11 @@ trusted development roots after freshness, ignore handling, and privacy have
 been verified for the installed version. Do not cache credentials or personal
 directories. Do not change cache defaults or silently substitute tools in scripts.
 
-### Optional prepared cloud search shims
+### Prepared Blood environments
 
-For an explicitly opted-in Linux x86-64 Codex Cloud or Dot development image,
-use the upstream [Blood adoption tool](https://github.com/anomalyco/blood/tree/v0.0.28/apps/blood-tools)
-to route only `rg` and `fd`. This is environment provisioning, not part of
-`mise run setup`, CI, project installation, or every agent task. Repositories
-that need exact original semantics use the original tools as before.
-
-With original `rg` and `fd`, Clang/LLD, native system development headers,
-`curl`, `tar`, and `sha256sum` available, add this optional line to an existing
-image install script **after** its setup; do not replace that setup:
-
-```sh
-sh scripts/cloud-blood.sh
-```
-
-Use a reviewed checkout of the template if the target repository lacks this
-script. The installer pins the official v0.0.28 compiler and source archive,
-stable bgrep/bfd archives, and verifies SHA-256 before extraction. It builds
-the guarded `blood-tools` source (the older standalone 0.2.1 archive can replay
-partially consumed input), uses only its generated shims, and leaves existing
-executables untouched. Where download policy blocks an official host, supply
-an approved directory containing those same named archives as the sole script
-argument. Do not relax network restrictions or fetch a different build.
-
-Configure the prepared environment to export the following in the actual
-agent process and its noninteractive shells, not only `.bashrc`:
-
-```sh
-export PATH="$HOME/.local/share/cloud-blood-search/v0.0.28/shims:$HOME/.local/share/cloud-blood-search/v0.0.28/bin:$PATH"
-export BGREP_NO_CACHE=1 BLOOD_CALLS=off
-export BLOOD_SHIM_LOG="$HOME/.local/share/cloud-blood-search/v0.0.28/log/fallback.log"
-```
-
-Use `BLOOD_SHIM_OFF=1 rg ...` or `BLOOD_SHIM_OFF=1 fd ...` for explicit bypass;
-remove the prepared PATH entries or use upstream `blood-tools unshim --dir
-"$HOME/.local/share/cloud-blood-search/v0.0.28/shims"` to roll back. Preview
-shims and persistent search caching remain off. For validation, run
-`blood-tools status --dir "$HOME/.local/share/cloud-blood-search/v0.0.28/shims"`
-and compare an ordinary search, no-match exit status, `fd` output, bypass,
-and unsupported-option fallback on a disposable fixture in a fresh agent
-session; check actual executable paths with `command -v`. Only then publish
-the changed environment. A prepared Codex Cloud image and the managed Dot
-computer are separate environments, and no setup here changes existing tasks.
+Use the [suite installer](../README.md#prepare-a-linux-environment) for a
+complete environment. The older search-only script remains available to
+existing installations. Leave baseline checks on original commands.
 
 ## Portable skill guidance
 

@@ -12,6 +12,9 @@ Inspect actual tools and permissions in ChatGPT, local Codex, or Codex Cloud;
 follow [Environment routes](docs/environments.md#choose-tools-by-capability).
 Use direct tools when sufficient. Do not start another execution task solely to
 read files or perform supported GitHub operations.
+For installer changes read [the setup contract](README.md), test a clean home,
+and verify noninteractive command resolution. Run CI and security checks
+with original tools. Keep the three profiles and the offline checksum checks.
 For repository search, select compatible tools using
 [search guidance](docs/environments.md#repository-search); optional accelerators
 are never required.

@@ -1,0 +1,14 @@
+{
+  "compiler.tar.gz": {
+    "sha256": "6722f48ec0407017595c0539682077132385607710f1657e3766884a6483365b",
+    "url": "https://github.com/anomalyco/blood/releases/download/v0.0.28/blood-0.0.28-linux-x86_64.tar.gz"
+  },
+  "source.tar.gz": {
+    "sha256": "e17887a617fc51a5b75e21d86ca3c5bb9fe53cf51bafbd142d64c20af16fdb31",
+    "url": "https://codeload.github.com/anomalyco/blood/tar.gz/refs/tags/v0.0.28"
+  },
+  "renderer.zip": {
+    "sha256": "95a4d90c071005a98d03eab348beaa6b07e16eb00d1dcdb9f8348f75eb97ec5a",
+    "url": "https://github.com/gfx-rs/wgpu-native/releases/download/v29.0.1.1/wgpu-linux-x86_64-release.zip"
+  }
+}
