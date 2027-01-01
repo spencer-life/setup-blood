@@ -23,17 +23,8 @@ are never required.
   Preserve disablement and explicit-selection rules. During setup or for a
   concrete capability gap, follow [Skill discovery](docs/skills.md) and record
   durable routes; do not load skills just to satisfy a process step.
-- For local website inspection, screenshots, and visual iteration, prefer
-  Agent Browser, with the [reviewed source](.agents/skill-catalog/agent-browser/SKILL.md) as fallback.
-  For WebMCP, load `agent-browser skills get webmcp-gen` and follow
-  [website verification](docs/design/verification.md).
-  For reusable web motion, prefer the available Animation Playground skill.
-  See its [fallback guide](.agents/skill-catalog/animation-playground/SKILL.md)
-  to search the plugin and retrieve source. Use its JSON fallback if needed.
-- For new projects, follow [New project recipe](docs/new-project.md) or
-  [Local setup](docs/local-projects.md), then [Project adaptation](docs/project-adaptation.md).
-  Tailor UI guidance or remove it for established non-UI projects. Update affected
-  guidance and checks when the stack, architecture, or workflow changes.
+- Adapt project guidance to the actual stack and workflow using
+  [Project adaptation](docs/project-adaptation.md).
 - Use or reuse an issue unless a trivial, self-contained PR can track the work.
   Use tracked Markdown offline. See [issue tracking](docs/issues.md#choose-a-tracker).
 - Keep one writer per branch. Commit reviewed changes frequently. Save the first
@@ -52,8 +43,7 @@ are never required.
 Select matching task routes from [the machine-readable agent map](docs/agent-map.json).
 Read entries in order: entries without `when` are required for a matching route;
 read conditional entries only when their stated condition applies. Cross-route
-references follow the same rule. Select all relevant routes, including `motion`
-for every motion task. Do not load every linked document by default.
+references follow the same rule. Select all relevant project routes. Do not load every linked document by default.
 The map is navigation, not permission or native skill activation; linked guidance
 remains canonical. See [map format and adaptation](docs/agent-map.md).
 

@@ -1,17 +1,14 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["github>spencer-life/github-workflows"],
+  "extends": ["config:best-practices"],
   "dependencyDashboard": true,
-  "prConcurrentLimit": 2,
-  "updateNotScheduled": false,
+  "labels": ["dependencies"],
   "automerge": false,
   "platformAutomerge": false,
+  "vulnerabilityAlerts": {"enabled": true},
   "packageRules": [
-    {
-      "description": "Keep all inherited updates reviewable until this project explicitly opts in",
-      "matchPackageNames": ["*"],
-      "automerge": false,
-      "platformAutomerge": false
-    }
+    {"matchManagers": ["github-actions"], "groupName": "github-actions"},
+    {"matchManagers": ["mise"], "groupName": "mise-tools"},
+    {"matchPackageNames": ["*"], "automerge": false, "platformAutomerge": false}
   ]
 }

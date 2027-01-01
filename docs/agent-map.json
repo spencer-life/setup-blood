@@ -35,28 +35,9 @@
       ],
       "tasks": [
         "setup",
-        "project:init",
         "project:adapt",
         "deps:bootstrap"
       ]
-    },
-    {
-      "id": "create",
-      "trigger": "Create a repository from this template",
-      "scope": "template",
-      "reads": [
-        {
-          "doc": "docs/new-project.md"
-        },
-        {
-          "doc": "docs/local-projects.md",
-          "when": "Creating a local-only repository"
-        },
-        {
-          "route": "setup"
-        }
-      ],
-      "tasks": []
     },
     {
       "id": "environments",
@@ -160,56 +141,6 @@
         {
           "doc": "docs/context.md#record-a-handoff",
           "when": "Pausing unfinished work or handing it to another thread or environment"
-        }
-      ],
-      "tasks": []
-    },
-    {
-      "id": "ui",
-      "trigger": "Design, implement, review, or repair UI, components, accessibility, or visual polish",
-      "scope": "design",
-      "reads": [
-        {
-          "doc": "docs/design.md"
-        },
-        {
-          "doc": "docs/design/workflow.md"
-        },
-        {
-          "doc": "docs/design/verification.md",
-          "when": "Implementing UI, reviewing existing or changed UI appearance/behavior on any platform, or evaluating web host integrations"
-        },
-        {
-          "doc": "docs/design/setup.md",
-          "when": "Setting up a new UI project or missing design tools"
-        }
-      ],
-      "tasks": []
-    },
-    {
-      "id": "browser",
-      "trigger": "Inspect websites, capture screenshots, iterate visually, or verify Annotations Extensibility/WebMCP host integrations",
-      "scope": "design",
-      "reads": [
-        {
-          "doc": "docs/design/verification.md"
-        },
-        {
-          "doc": "docs/skills.md"
-        }
-      ],
-      "tasks": []
-    },
-    {
-      "id": "motion",
-      "trigger": "Any motion task: plan, implement, refine, debug, or review animation",
-      "scope": "design",
-      "reads": [
-        {
-          "doc": "docs/design/emil-skills.md"
-        },
-        {
-          "route": "ui"
         }
       ],
       "tasks": []
@@ -341,23 +272,6 @@
       "tasks": [
         "pilot:check",
         "pilot:workflows"
-      ]
-    },
-    {
-      "id": "maintenance",
-      "trigger": "Update this reusable template",
-      "scope": "template",
-      "reads": [
-        {
-          "doc": "docs/template-maintenance.md"
-        },
-        {
-          "route": "ci-security"
-        }
-      ],
-      "tasks": [
-        "ci",
-        "security"
       ]
     }
   ]
